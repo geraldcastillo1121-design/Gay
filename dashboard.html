@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Gate Pass and Official Business Logging System</title>
+    <link rel="stylesheet" href="Style1.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <img src="cd_Logo.png" alt="Icon Logo" class="logo-icon">
+            <img src="DC_log.png" alt="Text Logo" class="logo-text">
+        </div>
+        <ul>
+            <li class="active"><i class="material-icons">dashboard</i>Dashboard</li>
+            <li><i class="material-icons">shopping_cart</i>Order</li>
+            <li><i class="material-icons">assignment</i>Request</li>
+            <li><i class="material-icons">list_alt</i>Gate Pass Logs</li>
+            <li><i class="material-icons">work_outline</i>Official Business Logs</li>
+            <li><i class="material-icons">groups</i>Employee List</li>
+            <li><i class="material-icons">apartment</i>Department List</li>
+            <li><i class="material-icons">badge</i>Position List</li>
+            <li><i class="material-icons">group</i>Users List</li>
+            <li><i class="material-icons">bar_chart</i>Reports</li>
+            <li><i class="material-icons">settings</i>Settings</li>
+        </ul>
+    </div>
+    <div class="main-content">
+        <div class="topbar">
+            <span class="menu-btn"><i class="material-icons">menu</i></span>
+            <span class="title">Employee Gate Pass and Official Business Logging System</span>
+            <button class="admin" id="adminDropdownBtn" style="display: flex; align-items: center; gap: 8px;">
+                <img id="topbarAvatar" src="Usrname.png" alt="Avatar"
+                    style="width:32px; height:32px; border-radius:50%; box-shadow:0 2px 8px rgba(0,0,0,0.12);">
+                <span id="topbarName">Administrator Admin</span>
+                <img src="dds.png" alt="Admin Icon" class="admin-icon" style="width: 18px; height: 18px;">
+            </button>
+            <div id="adminDropdown" class="dropdown-content">
+                <a href="#"><i class="material-icons">person</i>My Account</a>
+                <hr>
+                <a href="Employee_Gatepass_and_Official_Business_System.HTML"><i
+                        class="material-icons">logout</i>Logout</a>
+            </div>
+        </div>
+        <div id="platform-dashboard" class="platform-section active">
+            <div class="dashboard-cards">
+                <div class="dashboard-card green">
+                    <div class="icon"><i class="material-icons">apartment</i></div>
+                    <div class="info">
+                        <div class="label">Department</div>
+                        <div class="count">4</div>
+                    </div>
+                </div>
+                <div class="dashboard-card yellow">
+                    <div class="icon"><i class="material-icons">list_alt</i></div>
+                    <div class="info">
+                        <div class="label">Position</div>
+                        <div class="count">14</div>
+                    </div>
+                </div>
+                <div class="dashboard-card blue">
+                    <div class="icon"><i class="material-icons">groups</i></div>
+                    <div class="info">
+                        <div class="label">Employee</div>
+                        <div class="count">3</div>
+                    </div>
+                </div>
+                <div class="dashboard-card red">
+                    <div class="icon"><i class="material-icons">group</i></div>
+                    <div class="info">
+                        <div class="label">Users</div>
+                        <div class="count">3</div>
+                    </div>
+                </div>
+                <div class="dashboard-card blue">
+                    <div class="icon" Style="background: #1eb30b;"><i class="material-icons">work_outline</i></div>
+                    <div class="info">
+                        <div class="label">OB Request</div>
+                        <div class="count">5</div>
+                    </div>
+                </div>
+                <div class="dashboard-card red">
+                    <div class="icon" Style="background: #ff7300;"><i class="material-icons">arrow_forward</i></div>
+                    <div class="info">
+                        <div class="label">Gate Pass Request</div>
+                        <div class="count">9</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-order" class="platform-section">
+    <div class="platform-card">
+        <h2>Order</h2>
+        <hr>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <div>
+                <label for="showOrderEntries"><b>Show</b></label>
+                <select id="showOrderEntries" style="padding:4px 8px;">
+                    <option value="10">10</option>
+                    <option value="25">25</option>
+                    <option value="50">50</option>
+                    <option value="100">100</option>
+                </select>
+                <span>entries</span>
+            </div>
+            <div>
+                <label for="searchOrder"><b>Search:</b></label>
+                <input type="text" id="searchOrder" placeholder="Order Name" style="padding:4px 8px;">
+            </div>
+        </div>
+        <table class="platform-table" id="orderTable">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Order Name</th>
+                    <th>Quantity</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>2025-08-19</td>
+                    <td>Monorack Wheels</td>
+                    <td>50</td>
+                    <td><span style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px;">Completed</span></td>
+                    <td>
+                        <button class="action-btn" style="background:#2979ff; color:#fff;">View</button>
+                        <button class="action-btn" style="background:#c72e2e; color:#fff;">Delete</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>2025-08-18</td>
+                    <td>Bracket Set</td>
+                    <td>20</td>
+                    <td><span style="background:#ff9800; color:#fff; padding:2px 10px; border-radius:8px;">Pending</span></td>
+                    <td>
+                        <button class="action-btn" style="background:#2979ff; color:#fff;">View</button>
+                        <button class="action-btn" style="background:#c72e2e; color:#fff;">Delete</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+            <span id="showingOrderEntries">Showing 1 to 2 of 2 entries</span>
+            <div>
+                <button id="prevOrderPage" class="action-btn" style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                <span id="currentOrderPage" style="margin:0 8px;">1</span>
+                <button id="nextOrderPage" class="action-btn" style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+            </div>
+        </div>
+    </div>
+        <div id="platform-request" class="platform-section">
+            <div class="platform-card">
+                <h2>Gate Pass and Official Business Request</h2>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showEmpEntries"><b>Show</b></label>
+                        <select id="showEmpEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchEmp"><b>Search:</b></label>
+                        <input type="text" id="searchEmp" placeholder="Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="requestTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date & Time in/out</th>
+                            <th>Avatar</th>
+                            <th>Employee</th>
+                            <th>Destination</th>
+                            <th>Company Info</th>
+                            <th>Status</th>
+                            <th>Reason</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2021-11-04 <br>10:49am - 11:49am</td>
+                            <td><img src="avatar2.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>Jessica Sojo <br>Request: Official Business</td>
+                            <td>From: DC Monorack<br>To: Manila</td>
+                            <td>
+                                Department: HR Department<br>
+                                Position: HR Manager
+                            </td>
+                            <td>
+                                <span class="status-label"
+                                    style="background:#ff9800; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Pending</span>
+                            </td>
+                            <td>HR Meeting</td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" onclick="updateStatus(this, 'Approve'); return false;"
+                                            style="display:block; padding:8px 16px; color:#4caf50;">Approve</a>
+                                        <a href="#" onclick="updateStatus(this, 'Decline'); return false;"
+                                            style="display:block; padding:8px 16px; color:#e05555;">Decline</a>
+                                        <a href="#" onclick="updateStatus(this, 'Pending'); return false;"
+                                            style="display:block; padding:8px 16px; color:#ff9800;">Pending</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2021-11-04 <br>10:30am - 11:30am</td>
+                            <td><img src="avatar1.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>Mang Tanie <br>Request: Gate Pass</td>
+                            <td></td>
+                            <td>
+                                Department: IT Department<br>
+                                Position: Sr. Web Developer
+                            </td>
+                            <td>
+                                <span class="status-label"
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Approve</span>
+                            </td>
+                            <td>Break Time</td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" onclick="updateStatus(this, 'Approve'); return false;"
+                                            style="display:block; padding:8px 16px; color:#4caf50;">Approve</a>
+                                        <a href="#" onclick="updateStatus(this, 'Decline'); return false;"
+                                            style="display:block; padding:8px 16px; color:#e05555;">Decline</a>
+                                        <a href="#" onclick="updateStatus(this, 'Pending'); return false;"
+                                            style="display:block; padding:8px 16px; color:#ff9800;">Pending</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2021-11-04 <br>10:30am - 11:30am</td>
+                            <td><img src="avatar4.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>Monkey D. Luffy <br>Request: Gate Pass</td>
+                            <td></td>
+                            <td>
+                                Department: IT Department<br>
+                                Position: Sr. Web Developer
+                            </td>
+                            <td>
+                                <span class="status-label"
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Approve</span>
+                            </td>
+                            <td>Break Time</td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" onclick="updateStatus(this, 'Approve'); return false;"
+                                            style="display:block; padding:8px 16px; color:#4caf50;">Approve</a>
+                                        <a href="#" onclick="updateStatus(this, 'Decline'); return false;"
+                                            style="display:block; padding:8px 16px; color:#e05555;">Decline</a>
+                                        <a href="#" onclick="updateStatus(this, 'Pending'); return false;"
+                                            style="display:block; padding:8px 16px; color:#ff9800;">Pending</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentPage" style="margin:0 8px;">1</span>
+                        <button id="nextPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-gatepasslogs" class="platform-section">
+            <div class="platform-card">
+                <h2>Gate Pass Logs</h2>
+                <button class="action-btn"
+                    style="background:#4caf50; position:absolute; right:40px; top:110px; color:#fff; min-width:80px;">
+                    <i class="material-icons" style="vertical-align:middle;">print</i> Print
+                </button>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <h2>Filter Date Range</h2>
+                        <label for="fromDate"><b>From</b></label>
+                        <input type="date" id="fromDate" style="margin-right:8px;">
+                        <label for="toDate"><b>To</b></label>
+                        <input type="date" id="toDate" style="margin-right:8px;">
+                        <button class="action-btn" style="background:#2979ff; color:#fff;">Filter</button><br>
+                        <h2></h2>
+                        <label for="showEntries"><b>Show</b></label>
+                        <select id="showEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; position:absolute; right:40px; top: 280px;">
+                        <label for="searchName"><b>Search:</b></label>
+                        <input type="text" id="searchName" placeholder="Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="gatePassTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Created</th>
+                            <th>Time in/out</th>
+                            <th>Avatar</th>
+                            <th>Employee</th>
+                            <th>Employee Details</th>
+                            <th>Purpose</th>
+                            <th>Log Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2025-07-22</td>
+                            <td>09:30am - 10:30am</td>
+                            <td><img src="avatar2.png" alt="Avatar" style="width:40px; height:40px; border-radius:50%;">
+                            </td>
+                            <td>Bea Borres buntis</td>
+                            <td>
+                                Department: HR Department<br>
+                                Position: HR Manager
+                            </td>
+                            <td>Break Time</td>
+                            <td>Gate Pass</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2025-07-22</td>
+                            <td>10:45am - 11:45am</td>
+                            <td><img src="avatar1.png" alt="Avatar" style="width:40px; height:40px; border-radius:50%;">
+                            </td>
+                            <td>Juan Tamad</td>
+                            <td>
+                                Department: IT Department<br>
+                                Position: Developer
+                            </td>
+                            <td>Break Time</td>
+                            <td>Gate Pass</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentPage" style="margin:0 8px;">1</span>
+                        <button id="nextPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-oblogs" class="platform-section">
+            <div class="platform-card">
+                <h2>Official Business Logs</h2>
+                <button class="action-btn"
+                    style="background:#4caf50; position:absolute; right:40px; top:110px; color:#fff; min-width:80px;">
+                    <i class="material-icons" style="vertical-align:middle;">print</i> Print
+                </button>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <h2>Filter Date Range</h2>
+                        <label for="fromOBDate"><b>From</b></label>
+                        <input type="date" id="fromOBDate" style="margin-right:8px;">
+                        <label for="toOBDate"><b>To</b></label>
+                        <input type="date" id="toOBDate" style="margin-right:8px;">
+                        <button class="action-btn" style="background:#2979ff; color:#fff;">Filter</button><br>
+                        <h2></h2>
+                        <label for="showOBEntries"><b>Show</b></label>
+                        <select id="showOBEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:12px; position:absolute; right:40px; top: 280px;">
+                        <label for="searchOBName"><b>Search:</b></label>
+                        <input type="text" id="searchOBName" placeholder="Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="obLogsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Created</th>
+                            <th>Time in/out</th>
+                            <th>Avatar</th>
+                            <th>Employee</th>
+                            <th>Employee Details</th>
+                            <th>Purpose</th>
+                            <th>Log Type</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2025-07-22</td>
+                            <td>09:30am - 10:30am</td>
+                            <td><img src="avatar1.png" alt="Avatar" style="width:40px; height:40px; border-radius:50%;">
+                            </td>
+                            <td>Cong TV</td>
+                            <td>
+                                Department: HR Department<br>
+                                Position: HR Manager
+                            </td>
+                            <td>HR Meeting</td>
+                            <td>Official Business</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2025-07-22</td>
+                            <td>10:45am - 11:45am</td>
+                            <td><img src="avatar2.png" alt="Avatar" style="width:40px; height:40px; border-radius:50%;">
+                            </td>
+                            <td>Owa</td>
+                            <td>
+                                Department: IT Department<br>
+                                Position: Developer
+                            </td>
+                            <td>IT Seminar</td>
+                            <td>Official Business</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingOBEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevOBPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentOBPage" style="margin:0 8px;">1</span>
+                        <button id="nextOBPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-employee" class="platform-section">
+            <div class="platform-card">
+                <h2 style="display:flex; justify-content:space-between; align-items:center;">
+                    List of Employee
+                    <button class="action-btn"
+                        style="background:#c72e2e; color:#fff; font-size:16px; display:flex; align-items:center; gap:6px; padding:8px 18px; border:none; border-radius:4px; cursor:pointer;"
+                        id="openAddEmployeeModal">
+                        <span class="material-icons" style="font-size:20px;">add</span>
+                        Add New Employee
+                    </button>
+                </h2>
+
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showEmpEntries"><b>Show</b></label>
+                        <select id="showEmpEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchEmp"><b>Search:</b></label>
+                        <input type="text" id="searchEmp" placeholder="Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Created</th>
+                            <th>Avatar</th>
+                            <th>Employee</th>
+                            <th>Account</th>
+                            <th>Company Info</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2021-11-04 10:49</td>
+                            <td><img src="avatar1.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>
+                                Name: Bea Borres buntis
+                            </td>
+                            <td>
+                                Email: beaborres@example.com<br>
+                                Password:
+                                <span class="password-mask" id="empPass1">********</span>
+                                <input type="text" id="empPassInput1" value="aydahdHQH123"
+                                    style="display:none; width:120px;" readonly>
+                                <button type="button" class="action-btn" id="toggleEmpPass1"
+                                    style="background:#c72e2e; color:#fff; padding:2px 8px; font-size:12px;">Show</button>
+                            </td>
+                            <td>
+                                Department: HR Department<br>
+                                Position: HR Manager
+                            </td>
+                            <td>
+                                <span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2021-11-04 10:30</td>
+                            <td><img src="avatar2.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>
+                                Name: Mang Tanie
+                            </td>
+                            <td>
+                                Email: beaborres@example.com<br>
+                                Password:
+                                <span class="password-mask" id="empPass1">********</span>
+                                <input type="text" id="empPassInput1" value="dasdhfhf32"
+                                    style="display:none; width:120px;" readonly>
+                                <button type="button" class="action-btn" id="toggleEmpPass1"
+                                    style="background:#c72e2e; color:#fff; padding:2px 8px; font-size:12px;">Show</button>
+                            </td>
+                            <td>
+                                Department: IT Department<br>
+                                Position: Sr. Web Developer
+                            </td>
+                            <td>
+                                <span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">View</a>
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingEmpEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevEmpPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentEmpPage" style="margin:0 8px;">1</span>
+                        <button id="nextEmpPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-department" class="platform-section">
+            <div class="platform-card">
+                <h2 style="display:flex; justify-content:space-between; align-items:center;">
+                    List of Department
+                    <button class="action-btn"
+                        style="background:#c72e2e; color:#fff; font-size:16px; display:flex; align-items:center; gap:6px; padding:8px 18px; border:none; border-radius:4px; cursor:pointer;">
+                        <span class="material-icons" style="font-size:20px;">add</span>
+                        Create New
+                    </button>
+                </h2>
+
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showDeptEntries"><b>Show</b></label>
+                        <select id="showDeptEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchDept"><b>Search:</b></label>
+                        <input type="text" id="searchDept" placeholder="Department Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="departmentTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Created</th>
+                            <th>Department Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Accounting and Finance</td>
+                            <td>Accounting and Finance Department</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">View</a>
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>HR Department</td>
+                            <td>Human Resource Department</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>IT Department</td>
+                            <td>Information Technology Department</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Marketing Department</td>
+                            <td>Marketing Department</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingDeptEntries">Showing 1 to 4 of 4 entries</span>
+                    <div>
+                        <button id="prevDeptPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentDeptPage" style="margin:0 8px;">1</span>
+                        <button id="nextDeptPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-position" class="platform-section">
+            <div class="platform-card">
+                <h2 style="display:flex; justify-content:space-between; align-items:center;">
+                    List of Position
+                    <button class="action-btn"
+                        style="background:#c72e2e; color:#fff; font-size:16px; display:flex; align-items:center; gap:6px; padding:8px 18px; border:none; border-radius:4px; cursor:pointer;">
+                        <span class="material-icons" style="font-size:20px;">add</span>
+                        Add New
+                    </button>
+                </h2>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showPositionEntries"><b>Show</b></label>
+                        <select id="showPositionEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchPosition"><b>Search:</b></label>
+                        <input type="text" id="searchPosition" placeholder="Position Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="positionTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Created</th>
+                            <th>Position Name</th>
+                            <th>Description</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Accounting and Finance Manager</td>
+                            <td>Accounting and Finance Manager</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>HR Manager</td>
+                            <td>Human Resource Manager</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>IT Officer</td>
+                            <td>Information Technology Officer</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Marketing Manager</td>
+                            <td>Marketing Manager</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Administrator</td>
+                            <td>Administration</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>HR Office Clerck</td>
+                            <td>HR Office Clerck</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>7</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>HR Office Staff</td>
+                            <td>HR Office Staff</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>8</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Graphic Designer</td>
+                            <td>Graphic Designer</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>9</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Welder</td>
+                            <td>Welding</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10</td>
+                            <td>2021-11-04 08:46</td>
+                            <td>Finisher</td>
+                            <td>Welding Finisher</td>
+                            <td><span
+                                    style="background:#4caf50; color:#fff; padding:2px 10px; border-radius:8px; font-size:13px;">Active</span>
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingDeptEntries">Showing 1 to 4 of 4 entries</span>
+                    <div>
+                        <button id="prevDeptPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentDeptPage" style="margin:0 8px;">1</span>
+                        <button id="nextDeptPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-users" class="platform-section">
+            <div class="platform-card">
+                <h2>List of System Users</h2>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showEmpEntries"><b>Show</b></label>
+                        <select id="showEmpEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchEmp"><b>Search:</b></label>
+                        <input type="text" id="searchEmp" placeholder="Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Avatar</th>
+                            <th>Name</th>
+                            <th>Username</th>
+                            <th>User Type</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+
+                            <td><img src="avatar1.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>
+                                Gerald Dacutanan
+                            </td>
+                            <td>
+                                gerald21
+                            </td>
+                            <td>
+                                Administrator
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><img src="avatar2.png" style="width:40px; height:40px; border-radius:50%;"></td>
+                            <td>
+                                Roel Joseph Dalistan
+                            </td>
+                            <td>
+                                Roel123
+                            </td>
+                            <td>
+                                Staff
+                            </td>
+                            <td>
+                                <div class="action-dropdown">
+                                    <button class="action-btn" style="background:#c72e2e;"
+                                        onclick="toggleActionDropdown(this)">Action <span
+                                            style="font-size:14px;">▼</span></button>
+                                    <div class="action-dropdown-content"
+                                        style="display:none; position:absolute; background:#fff; box-shadow:0 2px 8px rgba(0,0,0,0.12); border-radius:8px; min-width:120px; z-index:10;">
+                                        <a href="#" style="color:#000000;">Edit</a>
+                                        <a href="#" style="color:#e05555;">Delete</a>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingEmpEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevEmpPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentEmpPage" style="margin:0 8px;">1</span>
+                        <button id="nextEmpPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="platform-profile" class="platform-section">
+            <div class="platform-card"
+                style="max-width:600px; margin:32px auto; padding:24px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1);">
+                <h2 style="text-align:center;">Profile Settings</h2>
+                <hr>
+                <h2></h2>
+                <form class="profile-form" id="profileForm">
+                    <label for="firstName">First Name</label>
+                    <input type="text" id="firstName" placeholder="Enter First Name" value="">
+
+                    <label for="lastName">Last Name</label>
+                    <input type="text" id="lastName" placeholder="Enter Last Name" value="">
+
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter Username" value="">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Change password">
+
+                    <small>Leave this blank if you dont want to change the password.</small>
+
+                    <label for="avatar">Avatar</label>
+                    <input type="file" id="avatar">
+
+                    <div class="profile-avatar">
+                        <img id="avatarPreview" src="Usrname.png" alt="Avatar"
+                            style="width:80px; height:80px; border-radius:50%; margin-top:10px;">
+                    </div>
+
+                    <button type="submit" class="action-btn" style="margin-top:16px; background:#c72e2e">Update</button>
+                </form>
+                <div id="profileMsg" style="text-align:center; color:green; margin-top:10px; display:none;">Profile
+                    updated!</div>
+            </div>
+        </div>
+        <div id="platform-settings" class="platform-section">
+            <div class="platform-card">
+                <h2>Settings</h2>
+                <hr>
+                <form id="settingsForm" style="max-width:400px; margin:32px auto;">
+                    <label for="themeSelect"><b>Theme</b></label>
+                    <select id="themeSelect" style="width:100%; padding:8px; margin-bottom:16px;">
+                        <option value="default">Default</option>
+                        <option value="dark">Dark</option>
+                        <option value="light">Light</option>
+                    </select>
+
+                    <button type="submit" class="action-btn" style="background:#c72e2e; color:#fff;">Save
+                        Settings</button>
+                </form>
+                <div id="settingsMsg" style="text-align:center; color:green; margin-top:10px; display:none;">Settings
+                    saved!</div>
+            </div>
+        </div>
+        <div id="platform-reports" class="platform-section">
+            <div class="platform-card">
+                <h2>Reports</h2>
+                <hr>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <label for="showReportEntries"><b>Show</b></label>
+                        <select id="showReportEntries" style="padding:4px 8px;">
+                            <option value="10">10</option>
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                        <span>entries</span>
+                    </div>
+                    <div>
+                        <label for="searchReport"><b>Search:</b></label>
+                        <input type="text" id="searchReport" placeholder="Report Name" style="padding:4px 8px;">
+                    </div>
+                </div>
+                <table class="platform-table" id="reportTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date Generated</th>
+                            <th>Report Title</th>
+                            <th>Description</th>
+                            <th>Generated By</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>2025-08-15</td>
+                            <td>Gate Pass Summary</td>
+                            <td>Summary of all gate pass requests</td>
+                            <td>Gerald Dacutanan</td>
+                            <td>
+                                <button class="action-btn" style="background:#2979ff; color:#fff;">View</button>
+                                <button class="action-btn" style="background:#4caf50; color:#fff;">Download</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>2025-08-14</td>
+                            <td>Official Business Logs</td>
+                            <td>All official business log entries</td>
+                            <td>Roel Joseph Dalistan</td>
+                            <td>
+                                <button class="action-btn" style="background:#2979ff; color:#fff;">View</button>
+                                <button class="action-btn" style="background:#4caf50; color:#fff;">Download</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px;">
+                    <span id="showingReportEntries">Showing 1 to 2 of 2 entries</span>
+                    <div>
+                        <button id="prevReportPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Previous</button>
+                        <span id="currentReportPage" style="margin:0 8px;">1</span>
+                        <button id="nextReportPage" class="action-btn"
+                            style="padding:2px 12px; font-size:14px; background:#584e4e;">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="addEmployeeModal" class="modal"
+            style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.3); z-index:9999; justify-content:center; align-items:center;">
+            <div class="modal-content"
+                style="background:#fff; border-radius:8px; max-width:1200px; width:90%; padding:20px; position:relative;">
+                <span id="closeAddEmployeeModal"
+                    style="position:absolute; top:16px; right:24px; font-size:38px; color:#c72e2e; cursor:pointer;">&times;</span>
+                <h2 style="margin-bottom:24px;">Add New Employee</h2>
+                <hr>
+                <form id="addEmployeeForm">
+                    <div style="margin-bottom:24px;">
+                        <h3 style="color:#c72e2e;">Personal Information</h3>
+                        <div style="display:flex; gap:12px;">
+                            <div style="flex:1;">
+                                <label>Last Name</label>
+                                <input height="30" type="text" name="lastName" style="width:100%; height:30px; font-size: 18px;">
+                            </div>
+                            <div style="flex:1;">
+                                <label>First Name</label>
+                                <input type="text" name="firstName" style="width:100%; height:30px; font-size: 18px;">
+                            </div>
+                            <div style="flex:1;">
+                                <label>Middle Name</label>
+                                <input type="text" name="middleName" placeholder="optional" style="width:100%; height:30px; font-size: 18px;">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:16px; margin-top:12px;">
+                            <div style="flex:1;">
+                                <label>Gender</label>
+                                <select name="gender" style="width:100%; height:40px; font-size: 18px;">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Bading</option>
+                                    <option>Bisaya</option>
+                                    <option>LGHDTV WTF</option>
+                                    <option>Trasformer</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label>Date of Birth</label>
+                                <input type="date" name="dob" style="width:100%; height:40px; font-size: 20px;">
+                            </div>
+                            <div style="flex:1;">
+                                <label>Contact No.</label>
+                                <input type="text" name="contact" id="contactInput" style="width:100%; height: 38px; font-size: 18px;"
+                                    placeholder="####-###-####" maxlength="13" title="Format: 1234-567-8901">
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:16px;">
+                            <div style="flex: 1;">
+                                <label>Address</label>
+                                <input type="text" name="address" style="width:120%; height:30px; font-size: 16px;"
+                                    placeholder="Street, Apartment Unit #/Building, City, State/Province, ZIP Code">
+                            </div>
+                            <div style="flex:1;">
+                                <label style="margin-left: 123px;">Email</label>
+                                <input type="email" name="email" style="width:80%; height:30px; margin-left: 123px; font-size: 18px;"
+                                    placeholder="example@gmail.com">
+                            </div>
+                        </div>
+                        <h3 style="color:#c72e2e;">Beneficiary Information</h3>
+                        <div style="display:flex; gap:16px;">
+                            <!-- Replace the SSS input in your Add New Employee modal form with this: -->
+                            <div style="flex:1;">
+                                <label>SSS No.</label>
+                                <input type="text" name="sss" id="sssInput" style="width:100%; height:30px; font-size: 18px;"
+                                    placeholder="##-#######-#" maxlength="12" title="Format: 12-3456789-0">
+                            </div>
+                        <div style="flex:1;">
+                            <label>Pag-Ibig No.</label>
+                            <input type="text" name="pagIbig" id="pagIbigInput" style="width:100%; height:30px; font-size: 18px;"
+                                placeholder="####-####-####" maxlength="15" title="Format: 1234-5678-9012">
+                        </div>
+                        <div style="flex:1;">
+                            <label>Phil Health No.</label>
+                            <input type="text" name="philHealth" id="philHealthInput" style="width:100%; height:30px; font-size: 18px;"
+                                placeholder="####-####-####" maxlength="15" title="Format: 1234-5678-9012">
+                        </div>
+                        <div style="flex:1;">
+                            <label>TIN No.</label>
+                            <input type="text" name="tin" id="tinInput" style="width:100%; height:30px; font-size: 18px;"
+                                placeholder="###-###-###-###" maxlength="15" title="Format: 123-456-789-000">
+                        </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:24px;">
+                        <h3 style="color:#c72e2e;">Company Details</h3>
+                        <div style="display:flex; gap:16px;">
+                            <div style="flex:1;">
+                                <label>Department</label>
+                                <select name="department" style="width:100%; height:40px; font-size: 18px;">
+                                    <option>Select Department Here</option>
+                                    <option>HR Department</option>
+                                    <option>IT Department</option>
+                                    <option>Accounting and Finance</option>
+                                    <option>Marketing Department</option>
+                                </select>
+                            </div>
+                            <div style="flex:1;">
+                                <label>Position</label>
+                                <select name="position" style="width:100%; height:40px; font-size: 18px;">
+                                    <option>Select Position Here</option>
+                                    <option>Back Office</option>
+                                    <option>Packer</option>
+                                    <option>Welder</option>
+                                    <option>MIG Welder</option>
+                                    <option>Setter</option>
+                                    <option>Bracket Finisher</option>
+                                    <option>Painter</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:24px;">
+                        <h3 style="color:#c72e2e;">Employee Image</h3>
+                        <div style="display:flex; gap:10px; align-items:center;">
+                            <input type="file" name="employeeImage"
+                                style="flex:1; font-size:20px; padding:8px; border:1px solid #ccc; border-radius:4px;">
+                            <div
+                                style="width:200px; height:200px; border-radius:50%; background:#eee; display:flex; align-items:center; justify-content:center;">
+                                <img src="Usrname.png" alt="Employee Image" style="width:150px; height:150px;">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="action-btn"
+                        style="background:#c72e2e; color:#fff; margin-top:12px; font-size: 20px;"
+                        onclick="document.getElementById('addEmployeeModal').style.display='none'; return false;">Save
+                        Employee</button>
+                    <button type="button" class="action-btn"
+                        style="background:#363636; color:#fff; margin-top:12px; font-size: 20px;"
+                        onclick="document.getElementById('addEmployeeModal').style.display='none';">Cancel</button>
+                </form>
+            </div>
+        </div>
+
+        <script>
+            // Simple settings form handler
+            document.getElementById('settingsForm').onsubmit = function (e) {
+                e.preventDefault();
+                document.getElementById('settingsMsg').style.display = 'block';
+                setTimeout(function () {
+                    document.getElementById('settingsMsg').style.display = 'none';
+                }, 2000);
+            };
+            document.querySelectorAll('#employeeTable .action-btn[id^="toggleEmpPass"]').forEach(function (btn) {
+                btn.onclick = function () {
+                    // Find the closest td
+                    var td = btn.closest('td');
+                    var mask = td.querySelector('.password-mask');
+                    var input = td.querySelector('input[type="text"]');
+                    if (mask.style.display !== 'none') {
+                        mask.style.display = 'none';
+                        input.style.display = 'inline-block';
+                        btn.textContent = 'Hide';
+                    } else {
+                        mask.style.display = 'inline';
+                        input.style.display = 'none';
+                        btn.textContent = 'Show';
+                    }
+                };
+            });
+        </script>
+    </div>
+    <script>
+        // Shrink/expand sidebar
+        document.querySelector('.menu-btn').onclick = function () {
+            var sidebar = document.querySelector('.sidebar');
+            var mainContent = document.querySelector('.main-content');
+                       sidebar.classList.toggle('shrink');
+            mainContent.classList.toggle('shrink');
+        };
+        // Expand sidebar when clicking inside while shrunk
+        document.querySelector('.sidebar').onclick = function () {
+            var sidebar = document.querySelector('.sidebar');
+            var mainContent = document.querySelector('.main-content');
+            if (sidebar.classList.contains('shrink')) {
+                sidebar.classList.remove('shrink');
+                mainContent.classList.remove('shrink');
+            }
+        };
+        // Dropdown for admin
+        document.getElementById('adminDropdownBtn').onclick = function (e) {
+            e.stopPropagation();
+            var dropdown = document.getElementById('adminDropdown');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        };
+        document.body.onclick = function () {
+            document.getElementById('adminDropdown').style.display = 'none';
+        };
+    </script>
+    <script>
+        const sidebarLinks = document.querySelectorAll('.sidebar ul li');
+        const platforms = document.querySelectorAll('.platform-section');
+        const platformMap = [
+            "platform-dashboard",
+            "platform-order",
+            "platform-request",
+            "platform-gatepasslogs",
+            "platform-oblogs",
+            "platform-employee",
+            "platform-department",
+            "platform-position",
+            "platform-users",
+            "platform-reports",
+            "platform-settings"
+        ];
+
+        sidebarLinks.forEach((link, idx) => {
+            link.onclick = function (e) {
+                sidebarLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                platforms.forEach(p => p.classList.remove('active'));
+                document.getElementById(platformMap[idx]).classList.add('active');
+            };
+        });
+
+        document.querySelector('#adminDropdown a[href="#"]').onclick = function (e) {
+            e.preventDefault();
+            document.querySelectorAll('.platform-section').forEach(p => p.classList.remove('active'));
+            document.getElementById('platform-profile').classList.add('active');
+            document.getElementById('adminDropdown').style.display = 'none';
+        };
+    </script>
+    <script>
+        // Make profile changable
+        document.getElementById('profileForm').onsubmit = function (e) {
+            e.preventDefault();
+            // Update topbar name
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            document.getElementById('topbarName').textContent = firstName + ' ' + lastName;
+            // Simulate update (show message)
+            document.getElementById('profileMsg').style.display = 'block';
+            setTimeout(function () {
+                document.getElementById('profileMsg').style.display = 'none';
+            }, 2000);
+        };
+
+        // Avatar preview and update topbar avatar
+        document.getElementById('avatar').onchange = function (e) {
+            const [file] = e.target.files;
+            if (file) {
+                const url = URL.createObjectURL(file);
+                document.getElementById('avatarPreview').src = url;
+                document.getElementById('topbarAvatar').src = url;
+            }
+        };
+
+        function updateStatus(link, status) {
+            var tr = link.closest('tr');
+            var statusTd = tr.querySelector('.status-label');
+            if (status === 'Approve') {
+                statusTd.textContent = 'Approve';
+                statusTd.style.background = '#4caf50';
+                statusTd.style.color = '#fff';
+            } else if (status === 'Decline') {
+                statusTd.textContent = 'Decline';
+                statusTd.style.background = '#e05555';
+                statusTd.style.color = '#fff';
+            } else if (status === 'Pending') {
+                statusTd.textContent = 'Pending';
+                statusTd.style.background = '#ff9800';
+                statusTd.style.color = '#fff';
+            }
+            // Hide dropdown after action
+            link.parentElement.parentElement.style.display = 'block';
+        }
+
+        function toggleActionDropdown(btn) {
+            var dropdown = btn.nextElementSibling;
+            // Hide other dropdowns
+            document.querySelectorAll('.action-dropdown-content').forEach(function (el) {
+                if (el !== dropdown) el.style.display = 'none';
+            });
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        document.body.addEventListener('click', function (e) {
+            if (!e.target.closest('.action-dropdown')) {
+                document.querySelectorAll('.action-dropdown-content').forEach(function (el) {
+                    el.style.display = 'none';
+                });
+            }
+        });
+
+        // --- Universal Table Search, Show Entries, Pagination Function ---
+
+        function setupTableFeatures(config) {
+            // config: {tableId, showSelectId, searchInputId, showingSpanId, prevBtnId, nextBtnId, pageSpanId, searchColIdx}
+            let currentPage = 1;
+            let rowsPerPage = parseInt(document.getElementById(config.showSelectId).value, 10);
+
+            function updateTable() {
+                const rows = Array.from(document.querySelectorAll(`#${config.tableId} tbody tr`));
+                // Filter rows by search
+                const search = document.getElementById(config.searchInputId).value.toLowerCase();
+                rows.forEach(row => {
+                    const cellText = row.cells[config.searchColIdx].textContent.toLowerCase();
+                    row.dataset.visible = cellText.includes(search) ? "1" : "0";
+                });
+                const visibleRows = rows.filter(row => row.dataset.visible === "1");
+                const totalRows = visibleRows.length;
+                const totalPages = Math.ceil(totalRows / rowsPerPage) || 1;
+                currentPage = Math.max(1, Math.min(currentPage, totalPages));
+                const startIdx = (currentPage - 1) * rowsPerPage;
+                const endIdx = startIdx + rowsPerPage;
+
+                rows.forEach(row => row.style.display = 'none');
+                visibleRows.forEach((row, idx) => {
+                    if (idx >= startIdx && idx < endIdx) row.style.display = '';
+                });
+
+                // Update showing entries text
+                const showingStart = totalRows === 0 ? 0 : startIdx + 1;
+                const showingEnd = Math.min(endIdx, totalRows);
+                document.getElementById(config.showingSpanId).textContent =
+                    `Showing ${showingStart} to ${showingEnd} of ${totalRows} entries`;
+
+                // Update page number
+                document.getElementById(config.pageSpanId).textContent = currentPage;
+
+                // Enable/disable buttons
+                document.getElementById(config.prevBtnId).disabled = currentPage === 1;
+                document.getElementById(config.nextBtnId).disabled = currentPage === totalPages || totalRows === 0;
+            }
+
+            // Initial table update
+            updateTable();
+
+            // Change entries per page
+            document.getElementById(config.showSelectId).addEventListener('change', function () {
+                rowsPerPage = parseInt(this.value, 10);
+                currentPage = 1;
+                updateTable();
+            });
+
+            // Previous/Next buttons
+            document.getElementById(config.prevBtnId).addEventListener('click', function () {
+                currentPage--;
+                updateTable();
+            });
+            document.getElementById(config.nextBtnId).addEventListener('click', function () {
+                currentPage++;
+                updateTable();
+            });
+
+            // Search filter (updates pagination)
+            document.getElementById(config.searchInputId).addEventListener('input', function () {
+                currentPage = 1;
+                updateTable();
+            });
+        }
+
+        // Usage for each table:
+        setupTableFeatures({
+            tableId: 'orderTable',
+            showSelectId: 'showOrderEntries',
+            searchInputId: 'searchOrder',
+            showingSpanId: 'showingOrderEntries',
+            prevBtnId: 'prevOrderPage',
+            nextBtnId: 'nextOrderPage',
+            pageSpanId: 'currentOrderPage',
+            searchColIdx: 2 // Order Name column index
+        });
+        setupTableFeatures({
+            tableId: 'requestTable',
+            showSelectId: 'showEmpEntries',
+            searchInputId: 'searchEmp',
+            showingSpanId: 'showingEntries',
+            prevBtnId: 'prevPage',
+            nextBtnId: 'nextPage',
+            pageSpanId: 'currentPage',
+            searchColIdx: 3 // Employee column index
+        });
+        setupTableFeatures({
+            tableId: 'employeeTable',
+            showSelectId: 'showEmpEntries',
+            searchInputId: 'searchEmp',
+            showingSpanId: 'showingEmpEntries',
+            prevBtnId: 'prevEmpPage',
+            nextBtnId: 'nextEmpPage',
+            pageSpanId: 'currentEmpPage',
+            searchColIdx: 3 // Employee column index
+        });
+        setupTableFeatures({
+            tableId: 'departmentTable',
+            showSelectId: 'showDeptEntries',
+            searchInputId: 'searchDept',
+            showingSpanId: 'showingDeptEntries',
+            prevBtnId: 'prevDeptPage',
+            nextBtnId: 'nextDeptPage',
+            pageSpanId: 'currentDeptPage',
+            searchColIdx: 2 // Department Name column index
+        });
+        setupTableFeatures({
+            tableId: 'positionTable',
+            showSelectId: 'showPositionEntries',
+            searchInputId: 'searchPosition',
+            showingSpanId: 'showingPositionEntries',
+            prevBtnId: 'prevPositionPage',
+            nextBtnId: 'nextPositionPage',
+            pageSpanId: 'currentPositionPage',
+            searchColIdx: 2 // Position Name column index
+        });
+        setupTableFeatures({
+            tableId: 'employeeTable', // For Users List, if table id is different, change accordingly
+            showSelectId: 'showEmpEntries',
+            searchInputId: 'searchEmp',
+            showingSpanId: 'showingEmpEntries',
+            prevBtnId: 'prevEmpPage',
+            nextBtnId: 'nextEmpPage',
+            pageSpanId: 'currentEmpPage',
+            searchColIdx: 2 // Name column index
+        });
+        setupTableFeatures({
+            tableId: 'reportTable',
+            showSelectId: 'showReportEntries',
+            searchInputId: 'searchReport',
+            showingSpanId: 'showingReportEntries',
+            prevBtnId: 'prevReportPage',
+            nextBtnId: 'nextReportPage',
+            pageSpanId: 'currentReportPage',
+            searchColIdx: 2 // Report Name column index
+        });
+    </script>
+    <script>
+        // Show modal when Add New Employee button is clicked
+        document.querySelector('#platform-employee .action-btn').onclick = function () {
+            document.getElementById('addEmployeeModal').style.display = 'flex';
+        };
+
+        // Close modal when X is clicked
+        document.getElementById('closeAddEmployeeModal').onclick = function () {
+            document.getElementById('addEmployeeModal').style.display = 'none';
+        };
+
+        // Optional: Close modal when clicking outside the modal content
+        document.getElementById('addEmployeeModal').onclick = function (e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        };
+        document.querySelector('#addEmployeeForm input[name="employeeImage"]').addEventListener('change', function (e) {
+    const [file] = e.target.files;
+    if (file) {
+        const url = URL.createObjectURL(file);
+        // Find the image inside the modal and update its src
+        document.querySelector('#addEmployeeModal img[alt="Employee Image"]').src = url;
+    }
+        });
+        document.querySelector('#addEmployeeForm input[name="contact"]').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            let formatted = '';
+            // Format as 09##-###-#### for PH mobile numbers
+            if (value.length > 0) {
+                formatted += value.substring(0, 4);
+            }
+            if (value.length > 4) {
+                formatted += '-' + value.substring(4, 7);
+            }
+            if (value.length > 7) {
+                formatted += '-' + value.substring(7, 11);
+            }
+            e.target.value = formatted;
+        });
+    </script>
+    <script>
+        // Add this script after your other scripts in dashboard.html
+        document.getElementById('sssInput').addEventListener('input', function (e) {
+            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            let formatted = '';
+            if (value.length > 0) {
+                formatted += value.substring(0, 2);
+            }
+            if (value.length > 2) {
+                formatted += '-' + value.substring(2, 9);
+            }
+            if (value.length > 9) {
+                formatted += '-' + value.substring(9, 10);
+            }
+            e.target.value = formatted;
+        });
+        document.getElementById('sssInput').addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\D/g, '');
+    let formatted = '';
+    if (value.length > 0) {
+        formatted += value.substring(0, 2);
+    }
+    if (value.length > 2) {
+        formatted += '-' + value.substring(2, 9);
+    }
+    if (value.length > 9) {
+        formatted += '-' + value.substring(9, 10);
+    }
+    e.target.value = formatted;
+});
+
+// Pag-Ibig & Phil Health auto-format: ####-####-####
+function format12Digit(e) {
+    let value = e.target.value.replace(/\D/g, '');
+    let formatted = '';
+    if (value.length > 0) {
+        formatted += value.substring(0, 4);
+    }
+    if (value.length > 4) {
+        formatted += '-' + value.substring(4, 8);
+    }
+    if (value.length > 8) {
+        formatted += '-' + value.substring(8, 12);
+    }
+    e.target.value = formatted;
+}
+document.getElementById('pagIbigInput').addEventListener('input', format12Digit);
+document.getElementById('philHealthInput').addEventListener('input', format12Digit);
+
+// TIN auto-format: ###-###-###-###
+document.getElementById('tinInput').addEventListener('input', function (e) {
+    let value = e.target.value.replace(/\D/g, '');
+    let formatted = '';
+    if (value.length > 0) {
+        formatted += value.substring(0, 3);
+    }
+    if (value.length > 3) {
+        formatted += '-' + value.substring(3, 6);
+    }
+    if (value.length > 6) {
+        formatted += '-' + value.substring(6, 9);
+    }
+    if (value.length > 9) {
+        formatted += '-' + value.substring(9, 12);
+    }
+    e.target.value = formatted;
+});
+    </script>
+</body>
+
+</html>
